@@ -4,6 +4,8 @@
 
 Inspect a dataset before importing it into a dashboard. The browser app reads files on your device. It starts with fictional support tickets and makes no network requests for processing.
 
+Choose **Issues CSV** for a correction checklist. Record numbers start at 1 after the header in the current working copy. Each missing value or outlier gets a column entry. Duplicate flags apply to the whole record. Export before cleaning if you need original positions.
+
 ## A quick exercise
 
 1. Open the sample and inspect the **minutes** distribution. The 185-minute ticket is unusual. Check it before changing anything.
