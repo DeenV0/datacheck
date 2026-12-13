@@ -1,6 +1,6 @@
 # DataCheck 2.0
 
-[Open DataCheck](https://deenv0.github.io/datacheck/) · [Tiếng Việt](https://deenv0.github.io/datacheck/?lang=vi)
+[Open DataCheck](https://kaivo.info.vn/datacheck/) · [Tiếng Việt](https://kaivo.info.vn/datacheck/?lang=vi)
 
 Inspect a dataset before importing it into a dashboard. The browser app reads files on your device. It starts with fictional support tickets and makes no network requests for processing.
 
