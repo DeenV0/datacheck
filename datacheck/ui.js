@@ -146,10 +146,20 @@ function clean(){
  $('#apply').onclick=()=>commit(candidate,after)
  $('#restore').onclick=()=>commit(source,profile(source))
 }
-function save(ext,text){
+function issueReport(){
+ const rows=[]
+ report.flags.forEach((flag,i)=>{
+  const add=(type,j)=>rows.push([String(i+1),type,data.headers[j]??'',data.rows[i][j]??''])
+  if(flag.duplicate)add('duplicate')
+  flag.blank.forEach(j=>add('missing',j))
+  flag.outlier.forEach(j=>add('outlier',j))
+ })
+ return exportCSV({headers:['record_number','issue','column','value'],rows})
+}
+function save(ext,text,base='datacheck-clean'){
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([text],{type:ext==='json'?'application/json':'text/csv;charset=utf-8'}))
- link.download='datacheck-clean.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ link.download=base+'.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 }
 function render(){
  document.documentElement.lang=vi?'vi':'en';$('#lang').textContent=vi?'EN':'VI'
@@ -159,7 +169,7 @@ function render(){
  <div class="row drop"><div><b>${esc(name())}</b><p>${report.total} ${t('rows','dòng')} · ${report.columns.length} ${t('columns','cột')} ${data!==source?t('· Modified','· Đã sửa'):''}</p></div><p>${t('Drop a file here','Thả tệp vào đây')} · CSV / TSV / XLSX / JSON · 5 MB</p></div>`
  $('#app').innerHTML=metrics(report)+`<p>${formula()}</p>
  <div class="row"><div class="tabs">${(vi?['Phân tích','Xem dòng','Làm sạch']:['Overview','Rows','Clean']).map((s,i)=>`<button data-tab="${i}" class="${i===tab?'active':''}">${s}</button>`).join('')}</div>
- <div class="actions"><button id="csv">CSV</button><button id="json">JSON</button><button id="pdf">${t('Print / PDF','In / PDF')}</button></div></div>
+ <div class="actions"><button id="csv">CSV</button><button id="json">JSON</button><button id="issues" title="${t('Current data, records numbered from 1 without headers','Bản hiện tại, đánh số từ 1 bỏ qua tiêu đề')}">${t('Issues CSV','CSV lỗi')}</button><button id="pdf">${t('Print / PDF','In / PDF')}</button></div></div>
  <div id="content"></div>
  <footer><details><summary>${t('Methods and limits','Phương pháp và giới hạn')}</summary><p class="space">${t('First worksheet only. Flat JSON arrays. Values are exported as text. CSV protects formula-like strings with an apostrophe. Duplicates ignore surrounding spaces. Numeric outliers use 1.5 × IQR for at least four observations. The score is a heuristic, not proof of correctness. To export PDF select Save as PDF in the print dialog.', 'Chỉ đọc trang Excel đầu tiên và JSON dạng mảng đối tượng phẳng. Xuất giá trị dạng văn bản. CSV thêm dấu nháy đơn trước chuỗi giống công thức. So trùng sau khi bỏ khoảng trắng hai đầu. Ngoại lệ số theo 1,5 × IQR với ít nhất 4 giá trị. Điểm chỉ mang tính tham khảo. Chọn Lưu dưới dạng PDF trong hộp thoại in.')}</p></details></footer>
  <section id="print"><h1>DataCheck · ${esc(name())}</h1><p>${report.total} × ${report.columns.length} · ${new Date().toISOString().slice(0,10)}</p>${metrics(report)}<p>${formula()} · 1.5 × IQR</p>${summary(true)}</section>`
@@ -172,6 +182,8 @@ function render(){
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;render()})
  $('#csv').onclick=()=>save('csv',exportCSV(data))
  $('#json').onclick=()=>save('json',JSON.stringify(data.rows.map(r=>Object.fromEntries(data.headers.map((h,j)=>[h,r[j]]))),null,2))
+ $('#issues').disabled=!(report.missing+report.duplicates+report.outliers)
+ $('#issues').onclick=()=>save('csv',issueReport(),'datacheck-issues')
  $('#pdf').onclick=()=>window.print()
  ;[overview,records,clean][tab]()
 }
