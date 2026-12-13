@@ -1,10 +1,20 @@
 # DataCheck 2.0
 
-[Open DataCheck](https://kaivo.info.vn/datacheck/) · [Tiếng Việt](https://kaivo.info.vn/datacheck/?lang=vi)
+[Open DataCheck](https://kaivo.info.vn/datacheck/) · [Tiếng Việt](https://kaivo.info.vn/vi/datacheck/)
 
 Inspect a dataset before importing it into a dashboard. The browser app reads files on your device. It starts with fictional support tickets and makes no network requests for processing.
 
 Choose **Issues CSV** for a correction checklist. Record numbers start at 1 after the header in the current working copy. Each missing value or outlier gets a column entry. Duplicate flags apply to the whole record. Export before cleaning if you need original positions.
+
+## Worked audit · 16 sample records
+
+| Record | Finding | Decision |
+| --- | --- | --- |
+| T003 and T005 | Each occurs twice | Keep the first copy of each |
+| T008 | 185 minutes and an empty team field | Keep the duration and request confirmation of the team |
+| T010 | Missing duration | Use the numeric median only in the cleaned copy |
+
+[Review the 14-row result](https://kaivo.info.vn/case-studies/#datacheck) · [Inspect the sample](datacheck/ui.js)
 
 ## A quick exercise
 
