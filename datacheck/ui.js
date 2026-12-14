@@ -198,7 +198,7 @@ function validateRules(){
  <button class="primary">${t('Add rule','Thêm quy tắc')}</button></form>
  <div class="actions">${rules.map(({column,kind,arg},i)=>`<button style="overflow-wrap:anywhere;white-space:normal" data-rm="${i}">${esc(column)} · ${names[kind]} ${esc(arg)} ×</button>`).join('')}</div>
  <p role="alert" id="ruleError"></p>
- <div class="actions space"><button id="saveRules" ${rules.length?'':'disabled'}>${t('Save rules','Lưu quy tắc')} JSON</button><label>${t('Load rules','Nạp quy tắc')} <input id="loadRules" type="file" accept=".json"></label></div></section>
+ <div class="actions space"><button id="saveRules" ${rules.length?'':'disabled'}>${t('Save rules','Lưu quy tắc')} JSON</button><label style="display:block;min-width:0;max-width:100%">${t('Load rules','Nạp quy tắc')} <input style="display:block;box-sizing:border-box;width:100%;min-width:0" id="loadRules" type="file" accept=".json"></label></div></section>
  <section class="box"><h2>${rules.length?count+' / '+data.rows.length+' '+t('rows flagged','dòng vi phạm'):t('Add a rule to begin','Thêm quy tắc để bắt đầu')}</h2>
  <p>${bad.length} ${t('issues · preview up to 50','lỗi · hiện tối đa 50')}</p>
  <button id="violations" ${bad.length?'':'disabled'}>${t('All violations','Tất cả vi phạm')} CSV</button>
