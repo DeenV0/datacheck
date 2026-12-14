@@ -1,4 +1,4 @@
-# DataCheck 2.0
+# DataCheck 3.0
 
 [Open DataCheck](https://kaivo.info.vn/datacheck/) · [Tiếng Việt](https://kaivo.info.vn/vi/datacheck/)
 
@@ -58,3 +58,9 @@ The original analyze.py CSV command remains available. profile_data.py prints a 
     python browser_test.py
 
 Browser checks cover 360 and 1280 px, workbook import, Vietnamese content, CSV and JSON downloads, restore, outlier filtering and PDF generation. GitHub Pages serves the datacheck/ directory mirrored in DeenV0.github.io.
+
+## Rules workspace · 3.0
+
+In Rules, mark ticket as unique and set a maximum of 120 for minutes. The sample produces three violations across three rows. Download a CSV with record numbers, column names, limits and values. Save the two rules as JSON and reload them on another export with matching column names.
+
+Each dataset accepts up to 20 checks. Required catches blank cells. Unique flags later copies after trimming. Minimum and maximum accept finite numeric values. ISO date checks actual calendar dates. Add Required separately for missing values. Rules stay active when cleaning a working copy and reset when opening a new dataset. Loading a valid rules file replaces the current list. The overview quality score is independent of these checks.
